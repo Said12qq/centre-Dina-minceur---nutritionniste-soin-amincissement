@@ -35,6 +35,8 @@ export default function ReservationForm({
   const [history, setHistory] = useState<Reservation[]>([]);
   const [showSuccess, setShowSuccess] = useState(false);
   const [lastSubmitted, setLastSubmitted] = useState<Reservation | null>(null);
+  const [formError, setFormError] = useState<string | null>(null);
+  const [deleteConfirmIdx, setDeleteConfirmIdx] = useState<number | null>(null);
 
   // Sync preselected service from modal or general action
   useEffect(() => {
@@ -63,8 +65,11 @@ export default function ReservationForm({
   const handleSubmit = (e: FormEvent) => {
     e.preventDefault();
     if (!name || !phone || !selectedService || !date || !timeSlot) {
-      return alert(lang === 'fr' ? 'Veuillez remplir tous les champs obligatoires.' : 'يرجى ملء كافة الخانات الإجبارية.');
+      setFormError(lang === 'fr' ? 'Veuillez remplir tous les champs obligatoires.' : 'يرجى ملء كافة الخانات الإجبارية.');
+      return;
     }
+
+    setFormError(null);
 
     // Capture service title
     const svcObj = servicesList.find((s) => s.id === selectedService);
@@ -96,14 +101,6 @@ export default function ReservationForm({
     setTimeSlot('');
     setNotes('');
     onClearPreselection();
-  };
-
-  const handleClearHistoryItem = (index: number) => {
-    if (window.confirm(lang === 'fr' ? 'Souhaitez-vous annuler cette réservation ?' : 'هل ترغبين في إلغاء هذا الموعد ؟')) {
-      const updated = history.filter((_, idx) => idx !== index);
-      setHistory(updated);
-      localStorage.setItem('dina_minceur_reservations', JSON.stringify(updated));
-    }
   };
 
   return (
@@ -232,6 +229,10 @@ export default function ReservationForm({
             />
           </div>
 
+          {formError && (
+            <p className="text-xs text-rose-600 font-semibold mb-2">{formError}</p>
+          )}
+
           {/* Custom CTA */}
           <div className="pt-2">
             <button
@@ -268,14 +269,41 @@ export default function ReservationForm({
                     👤 {item.name} ({item.phone})
                   </p>
                 </div>
-                <button
-                  id={`delete-booking-${idx}`}
-                  onClick={() => handleClearHistoryItem(idx)}
-                  className="p-2 bg-rose-dark/10 hover:bg-rose-dark/25 text-rose-dark rounded-full transition-colors shrink-0 cursor-pointer ml-3"
-                  title="Annuler"
-                >
-                  <Trash2 className="w-4 h-4" />
-                </button>
+                {deleteConfirmIdx === idx ? (
+                  <div className="flex gap-1.5 shrink-0 ml-3">
+                    <button
+                      id={`confirm-delete-${idx}`}
+                      type="button"
+                      onClick={() => {
+                        const updated = history.filter((_, i) => i !== idx);
+                        setHistory(updated);
+                        localStorage.setItem('dina_minceur_reservations', JSON.stringify(updated));
+                        setDeleteConfirmIdx(null);
+                      }}
+                      className="px-2.5 py-1.5 bg-red-600 hover:bg-red-700 text-white text-[10px] font-bold rounded-lg transition-colors cursor-pointer font-sans"
+                    >
+                      {lang === 'fr' ? 'Confirmer' : 'تأكيد'}
+                    </button>
+                    <button
+                      id={`cancel-delete-${idx}`}
+                      type="button"
+                      onClick={() => setDeleteConfirmIdx(null)}
+                      className="px-2.5 py-1.5 bg-charcoal/10 hover:bg-charcoal/20 text-charcoal/65 text-[10px] font-bold rounded-lg transition-colors cursor-pointer font-sans"
+                    >
+                      {lang === 'fr' ? 'Annuler' : 'تراجع'}
+                    </button>
+                  </div>
+                ) : (
+                  <button
+                    id={`delete-booking-${idx}`}
+                    type="button"
+                    onClick={() => setDeleteConfirmIdx(idx)}
+                    className="p-2 bg-rose-dark/10 hover:bg-rose-dark/25 text-rose-dark rounded-full transition-colors shrink-0 cursor-pointer ml-3 font-sans"
+                    title="Annuler"
+                  >
+                    <Trash2 className="w-4 h-4" />
+                  </button>
+                )}
               </div>
             ))}
           </div>

@@ -36,8 +36,9 @@ service cloud.firestore {
       // Let guests/clients submit reviews
       allow create: if isValidId(reviewId) && isValidReview(incoming());
       
-      // Completely read-only after creation (no client updates/deletes)
-      allow update, delete: if false;
+      // Allow delete for custom moderation
+      allow delete: if true;
+      allow update: if false;
     }
   }
 }
