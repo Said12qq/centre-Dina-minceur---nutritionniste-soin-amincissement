@@ -1,0 +1,45 @@
+@import url('https://fonts.googleapis.com/css2?family=Cinzel:wght@400;500;600;700&family=Playfair+Display:ital,wght@0,400..900;1,400..900&family=Plus+Jakarta+Sans:ital,wght@0,300;0,400;0,500;0,600;0,700;1,400&display=swap');
+@import "tailwindcss";
+
+@theme {
+  --font-serif: "Playfair Display", Georgia, serif;
+  --font-sans: "Plus Jakarta Sans", ui-sans-serif, system-ui, sans-serif;
+  --font-display: "Cinzel", Georgia, serif;
+
+  --color-luxury-pink: #fdf2f2;
+  --color-rose-accent: #e8b4b8;
+  --color-rose-dark: #bc767b;
+  --color-gold-accent: #c5a059;
+  --color-gold-dark: #917135;
+  --color-gold-light: #fdf2f2;
+  --color-medical-green: #ecf3ef;
+  --color-green-accent: #a5cca9;
+  --color-green-dark: #2e7d32;
+  --color-charcoal: #1f2937;
+  --color-soft-bg: #fdf8f8;
+}
+
+@layer base {
+  body {
+    @apply font-sans bg-soft-bg text-charcoal antialiased selection:bg-rose-accent/30;
+  }
+  
+  h1, h2, h3, h4, h5, h6 {
+    @apply font-serif;
+  }
+}
+
+/* Custom scrollbar for premium look */
+::-webkit-scrollbar {
+  width: 8px;
+}
+::-webkit-scrollbar-track {
+  background: #faf7f5;
+}
+::-webkit-scrollbar-thumb {
+  background: #e19ea9;
+  border-radius: 4px;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: #c5a880;
+}

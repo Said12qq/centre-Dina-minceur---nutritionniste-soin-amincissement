@@ -1,0 +1,8 @@
+{
+  "name": "Remix: Remix: centre Dina minceur - nutritionniste  soin amincissement",
+  "description": "Site officiel de Centre Dina Minceur - Soins Esthétiques \u0026 Cupping Therapy par Dr. Kenza Choujaae. Prenez rendez-vous en ligne.",
+  "requestFramePermissions": [],
+  "majorCapabilities": [
+    "MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"
+  ]
+}

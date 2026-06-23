@@ -1,0 +1,58 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
+  <!-- Homepage -->
+  <url>
+    <loc>https://ais-pre-4xlm5vghkd5z4e4unimlz6-228054819090.europe-west2.run.app/</loc>
+    <lastmod>2026-06-21</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>1.0</priority>
+  </url>
+  
+  <!-- Nutritionniste Fès / About Page -->
+  <url>
+    <loc>https://ais-pre-4xlm5vghkd5z4e4unimlz6-228054819090.europe-west2.run.app/nutritionniste-fes</loc>
+    <lastmod>2026-06-21</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  
+  <!-- Perte de poids Fès -->
+  <url>
+    <loc>https://ais-pre-4xlm5vghkd5z4e4unimlz6-228054819090.europe-west2.run.app/perte-de-poids-fes</loc>
+    <lastmod>2026-06-21</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  
+  <!-- Soins Minceur / Amincissement Fès -->
+  <url>
+    <loc>https://ais-pre-4xlm5vghkd5z4e4unimlz6-228054819090.europe-west2.run.app/soins-amincissement-fes</loc>
+    <lastmod>2026-06-21</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  
+  <!-- Lifting Colombien Fès -->
+  <url>
+    <loc>https://ais-pre-4xlm5vghkd5z4e4unimlz6-228054819090.europe-west2.run.app/lifting-colombien-fes</loc>
+    <lastmod>2026-06-21</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.7</priority>
+  </url>
+  
+  <!-- Hijama Fès / Cupping Therapy Fès -->
+  <url>
+    <loc>https://ais-pre-4xlm5vghkd5z4e4unimlz6-228054819090.europe-west2.run.app/cupping-therapy-fes</loc>
+    <lastmod>2026-06-21</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.7</priority>
+  </url>
+  
+  <!-- Contact & Reservation -->
+  <url>
+    <loc>https://ais-pre-4xlm5vghkd5z4e4unimlz6-228054819090.europe-west2.run.app/contact</loc>
+    <lastmod>2026-06-21</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.6</priority>
+  </url>
+</urlset>

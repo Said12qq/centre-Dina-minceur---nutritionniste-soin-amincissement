@@ -1,0 +1,6 @@
+# robots.txt for Centre Dina Minceur Fès
+User-agent: *
+Allow: /
+
+# Sitemap Location
+Sitemap: https://ais-pre-4xlm5vghkd5z4e4unimlz6-228054819090.europe-west2.run.app/sitemap.xml

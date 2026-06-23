@@ -1,0 +1,120 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <script>
+      (function() {
+        try {
+          var originalFetch = window.fetch;
+          var customFetch = originalFetch;
+          function defineOn(obj) {
+            if (!obj) return;
+            try {
+              Object.defineProperty(obj, 'fetch', {
+                configurable: true,
+                enumerable: true,
+                get: function() { return customFetch || originalFetch; },
+                set: function(val) { customFetch = val; }
+              });
+            } catch (err) {
+              try {
+                var proto = Object.getPrototypeOf(obj);
+                if (proto) {
+                  Object.defineProperty(proto, 'fetch', {
+                    configurable: true,
+                    enumerable: true,
+                    get: function() { return customFetch || originalFetch; },
+                    set: function(val) { customFetch = val; }
+                  });
+                }
+              } catch (e) {}
+            }
+          }
+          defineOn(window);
+          defineOn(globalThis);
+          defineOn(self);
+        } catch (e) {
+          console.warn('Fetch safeguard initialization failed:', e);
+        }
+      })();
+    </script>
+    <title>Centre Dina Minceur | Nutritionniste & Soins Amincissement à Fès</title>
+    <!-- Primary SEO Meta Tags -->
+    <meta name="description" content="Centre Dina Minceur à Fès spécialisé en nutrition, perte de poids, amincissement, rééquilibrage alimentaire et soins esthétiques. Accompagnement personnalisé pour atteindre vos objectifs santé et bien-être." />
+    <meta name="keywords" content="nutritionniste Fès, centre minceur Fès, perte de poids Fès, amincissement Fès, rééquilibrage alimentaire Fès, soins minceur Fès, nutrition Fès, lifting colombien Fès, hijama Fès, centre dina minceur" />
+    <meta name="author" content="Dr. Kenza Choujaae" />
+    <link rel="canonical" href="https://ais-pre-4xlm5vghkd5z4e4unimlz6-228054819090.europe-west2.run.app/" />
+
+    <!-- Open Graph / Facebook -->
+    <meta property="og:type" content="website" />
+    <meta property="og:url" content="https://ais-pre-4xlm5vghkd5z4e4unimlz6-228054819090.europe-west2.run.app/" />
+    <meta property="og:title" content="Centre Dina Minceur | Nutritionniste & Soins Amincissement à Fès" />
+    <meta property="og:description" content="Découvrez une prise en charge d'excellence à Fès. Spécialiste de la nutrition, rééquilibrage alimentaire, soins amincissants haute technologie et hijama traditionnelle." />
+    <meta property="og:image" content="https://i.postimg.cc/4xbM8b8z/Chat-GPT-Image-Jun-20-2026-06-38-54-PM.png" />
+    <meta property="og:site_name" content="Centre Dina Minceur Fès" />
+    <meta property="og:locale" content="fr_FR" />
+
+    <!-- Twitter Card -->
+    <meta property="twitter:card" content="summary_large_image" />
+    <meta property="twitter:url" content="https://ais-pre-4xlm5vghkd5z4e4unimlz6-228054819090.europe-west2.run.app/" />
+    <meta property="twitter:title" content="Centre Dina Minceur | Nutritionniste & Soins Amincissement à Fès" />
+    <meta property="twitter:description" content="Perte de poids durable, body contouring moderne et Hijama traditionnelle à Fès avec le Dr. Kenza Choujaae." />
+    <meta property="twitter:image" content="https://i.postimg.cc/4xbM8b8z/Chat-GPT-Image-Jun-20-2026-06-38-54-PM.png" />
+
+    <!-- Schema.org LocalBusiness with Rich Snippets -->
+    <script type="application/ld+json">
+      {
+        "@context": "https://schema.org",
+        "@type": "MedicalBusiness",
+        "name": "Centre Dina Minceur",
+        "alternateName": "Dina Minceur Fès",
+        "description": "Centre de nutrition, svelte-coaching, perte de poids et soins d'amincissement corps/visage à Fès, géré par le Dr. Kenza Choujaae.",
+        "url": "https://ais-pre-4xlm5vghkd5z4e4unimlz6-228054819090.europe-west2.run.app/",
+        "logo": "https://i.postimg.cc/4xbM8b8z/Chat-GPT-Image-Jun-20-2026-06-38-54-PM.png",
+        "image": "https://i.postimg.cc/nhXqVhJM/Dr-Kenza-Choujaae1-(1).png",
+        "telephone": "+212707031618",
+        "priceRange": "$$",
+        "address": {
+          "@type": "PostalAddress",
+          "streetAddress": "2XCQ+PWP",
+          "addressLocality": "Fès",
+          "postalCode": "30050",
+          "addressCountry": "MA"
+        },
+        "geo": {
+          "@type": "GeoCoordinates",
+          "latitude": "34.0216",
+          "longitude": "-5.0105"
+        },
+        "openingHoursSpecification": {
+          "@type": "OpeningHoursSpecification",
+          "dayOfWeek": [
+            "Monday",
+            "Tuesday",
+            "Wednesday",
+            "Thursday",
+            "Friday",
+            "Saturday",
+            "Sunday"
+          ],
+          "opens": "09:00",
+          "closes": "20:00"
+        },
+        "sameAs": [
+          "https://www.instagram.com/"
+        ],
+        "founder": {
+          "@type": "Person",
+          "name": "Dr. Kenza Choujaae",
+          "jobTitle": "Directrice & Spécialiste"
+        }
+      }
+    </script>
+  </head>
+  <body>
+    <div id="root"></div>
+    <script type="module" src="/src/main.tsx"></script>
+  </body>
+</html>
+

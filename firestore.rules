@@ -1,0 +1,43 @@
+rules_version = '2';
+service cloud.firestore {
+  match /databases/{database}/documents {
+    
+    // Default-deny catch-all (Master Gate pattern / global safety net)
+    match /{document=**} {
+      allow read, write: if false;
+    }
+
+    // Helper functions
+    function isValidId(id) { 
+      return id is string && id.size() <= 128 && id.matches('^[a-zA-Z0-9_\\-]+$'); 
+    }
+    
+    function incoming() { 
+      return request.resource.data; 
+    }
+    
+    function isValidReview(data) {
+      return data.keys().hasAll(['name', 'rating', 'text', 'lang'])
+        && data.keys().size() <= 8
+        && data.name is string && data.name.size() > 0 && data.name.size() <= 100
+        && data.rating is int && data.rating >= 1 && data.rating <= 5
+        && data.text is string && data.text.size() > 0 && data.text.size() <= 5000
+        && data.lang is string && (data.lang == 'fr' || data.lang == 'ar')
+        && (!data.keys().contains('location') || (data.location is string && data.location.size() <= 150))
+        && (!data.keys().contains('service') || (data.service is string && data.service.size() <= 150))
+        && (!data.keys().contains('createdAt') || data.createdAt == null || data.createdAt == request.time);
+    }
+
+    // Reviews Collection
+    match /reviews/{reviewId} {
+      // Publicly readable for showcasing client testimonials
+      allow read: if true;
+      
+      // Let guests/clients submit reviews
+      allow create: if isValidId(reviewId) && isValidReview(incoming());
+      
+      // Completely read-only after creation (no client updates/deletes)
+      allow update, delete: if false;
+    }
+  }
+}

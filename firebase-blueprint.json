@@ -1,0 +1,47 @@
+{
+  "entities": {
+    "Review": {
+      "title": "Review",
+      "description": "A client review or feedback document",
+      "type": "object",
+      "properties": {
+        "name": {
+          "type": "string",
+          "description": "The client's full name"
+        },
+        "rating": {
+          "type": "integer",
+          "description": "Star rating out of 5"
+        },
+        "service": {
+          "type": "string",
+          "description": "The treatment or service received"
+        },
+        "location": {
+          "type": "string",
+          "description": "The customer's area/neighborhood or Casablanca"
+        },
+        "text": {
+          "type": "string",
+          "description": "Feedback message content"
+        },
+        "lang": {
+          "type": "string",
+          "description": "Language code (fr or ar)"
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "The timestamp of submission"
+        }
+      },
+      "required": ["name", "rating", "text", "lang"]
+    }
+  },
+  "firestore": {
+    "/reviews/{reviewId}": {
+      "schema": "Review",
+      "description": "Collection of public customer reviews"
+    }
+  }
+}
