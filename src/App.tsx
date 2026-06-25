@@ -500,8 +500,8 @@ export default function App() {
                 >
                   {lang === 'fr' ? (
                     <>
-                      Soins Esthétiques & <br/> 
-                      <span className="text-rose-accent">Cupping Therapy</span>
+                      soins amincissement & <br/> 
+                      <span className="text-rose-accent">cupping thérapie</span>
                     </>
                   ) : (
                     <>
